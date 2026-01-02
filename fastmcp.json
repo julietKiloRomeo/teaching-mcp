@@ -1,0 +1,6 @@
+{
+  "name": "minimal-learning-engine",
+  "version": "0.1",
+  "entryPoint": "server.py"
+}
+

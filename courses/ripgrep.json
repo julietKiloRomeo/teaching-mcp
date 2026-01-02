@@ -1,0 +1,45 @@
+{
+  "name": "Ripgrep Fundamentals",
+  "steps": [
+    {
+      "task": "Search for 'hello' inside training_dir.",
+      "success_description": "The user should demonstrate calling ripgrep with a simple pattern and a target directory, e.g. `rg hello training_dir`."
+    },
+    {
+      "task": "Search for 'hello' only in Markdown files.",
+      "success_description": "The user should use `-t markdown`, `-g '*.md'`, or ripgrep's built-in type filtering."
+    },
+    {
+      "task": "Search case-insensitively for 'hello'.",
+      "success_description": "The user should use `-i` or `--ignore-case`."
+    },
+    {
+      "task": "Count how many matches of 'hello' exist across the project.",
+      "success_description": "The user should demonstrate `rg -c hello` or `rg -o hello | wc -l` for total match counts."
+    },
+    {
+      "task": "Search for 'TODO' but ignore the 'vendor' and 'node_modules' directories.",
+      "success_description": "The user should use `-g '!vendor/' -g '!node_modules/'` or rely on `.ignore` behavior."
+    },
+    {
+      "task": "Search for a multiline pattern: find function definitions that span multiple lines (e.g., 'def' followed eventually by a closing parenthesis).",
+      "success_description": "The user should enable `--multiline` and provide a multiline regex like `rg --multiline 'def [^(]+\\([^)]*\\)'`."
+    },
+    {
+      "task": "Search for 'password' but show 3 lines of context around each match.",
+      "success_description": "The user should use context flags such as `-C 3`, `-A 3`, or `-B 3`."
+    },
+    {
+      "task": "Find all files containing the string 'api_key' and list only the filenames, then sort them alphabetically.",
+      "success_description": "The user should use `rg -l api_key | sort` or similar."
+    },
+    {
+      "task": "Search only in files changed in the current Git branch compared to main.",
+      "success_description": "The user should combine git and ripgrep: e.g. `git diff --name-only main | xargs rg hello`."
+    },
+    {
+      "task": "Rewrite occurrences of 'foo' to 'bar' in-place for all matching files (dry run first).",
+      "success_description": "The user should combine ripgrep with a safe editing workflow: e.g. `rg -l foo | xargs sed -i.bak 's/foo/bar/g'` or use `patch` in a reviewable pipeline."
+    }
+  ]
+}
